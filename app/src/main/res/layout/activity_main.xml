@@ -10,60 +10,80 @@
     <View
         android:id="@+id/notificationPanelToggle"
         android:layout_width="match_parent"
-        android:layout_height="100dp"
+        android:layout_height="72dp"
         android:clickable="true"
         android:focusable="true"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Час та дата (стиль iOS) -->
-    <LinearLayout
-        android:id="@+id/dateTimeContainer"
+    <TextView
+        android:id="@+id/launcherTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:layout_marginTop="80dp"
+        android:text="AURA"
+        android:textColor="#F8F7FF"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.22"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="52dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Час та дата -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/dateTimeContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="82dp"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="0dp"
+        app:cardBackgroundColor="#35FFFFFF"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <TextView
-            android:id="@+id/timeText"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="12:00"
-            android:textSize="72sp"
-            android:textColor="@android:color/white"
-            android:fontFamily="sans-serif-light"
-            android:textStyle="bold"
-            android:shadowColor="#80000000"
-            android:shadowDx="0"
-            android:shadowDy="2"
-            android:shadowRadius="4" />
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingTop="14dp"
+            android:paddingBottom="16dp">
 
-        <TextView
-            android:id="@+id/dateText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Понеділок, 1 січня"
-            android:textSize="18sp"
-            android:textColor="@android:color/white"
-            android:fontFamily="sans-serif"
-            android:layout_marginTop="4dp"
-            android:shadowColor="#80000000"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="2" />
+            <TextView
+                android:id="@+id/timeText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="12:00"
+                android:textSize="64sp"
+                android:textColor="@android:color/white"
+                android:fontFamily="sans-serif-light"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.04" />
 
-    </LinearLayout>
+            <TextView
+                android:id="@+id/dateText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Понеділок, 1 січня"
+                android:textSize="15sp"
+                android:textColor="#D9DCF4"
+                android:fontFamily="sans-serif-medium"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
 
     <!-- Сітка додатків -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/appsRecyclerView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="32dp"
-        android:padding="16dp"
+        android:layout_marginTop="20dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
         android:clipToPadding="false"
         app:layout_constraintTop_toBottomOf="@id/dateTimeContainer"
         app:layout_constraintBottom_toTopOf="@id/dockContainer"
@@ -77,8 +97,10 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:padding="16dp"
-        android:layout_marginBottom="24dp"
+        android:padding="8dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="20dp"
         android:background="@drawable/dock_background"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
