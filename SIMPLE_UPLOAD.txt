@@ -1,0 +1,34 @@
+╔══════════════════════════════════════════════════════════════════╗
+║          НАЙПРОСТІШИЙ СПОСІБ ЗАВАНТАЖИТИ НА GITHUB              ║
+╚══════════════════════════════════════════════════════════════════╝
+
+Щоб я міг завантажити проект, мені потрібно:
+
+1. ВАШ GITHUB USERNAME (наприклад: john_doe)
+2. ВАШ GITHUB TOKEN (отримайте тут: https://github.com/settings/tokens)
+
+Просто напишіть мені:
+
+  Токен: ghp_xxxxxxxxxxxxxxxxx
+  Username: ваш_username
+
+І я одразу завантажу все на GitHub!
+
+════════════════════════════════════════════════════════════════════
+
+АБО використайте цю команду (замінивши YOUR_TOKEN та YOUR_USERNAME):
+
+cd /root/ios-style-android-launcher
+./upload-to-github.sh YOUR_TOKEN YOUR_USERNAME
+
+════════════════════════════════════════════════════════════════════
+
+Токен можна отримати за 1 хвилину:
+1. Відкрийте: https://github.com/settings/tokens
+2. "Generate new token (classic)"
+3. Назва: iOS Launcher
+4. Scope: repo ✓
+5. Generate token
+6. Скопіюйте токен
+
+Дайте мені токен і username - і я все зроблю! 🚀

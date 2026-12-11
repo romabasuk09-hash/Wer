@@ -1,0 +1,211 @@
+ios-style-android-launcher/
+│
+├── app/
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/com/iostyle/launcher/
+│   │       │   ├── MainActivity.kt                    # Головний екран (лаунчер)
+│   │       │   ├── SettingsActivity.kt                # Екран налаштувань
+│   │       │   ├── NotificationPanelService.kt        # Сервіс кастомної шторки
+│   │       │   ├── adapters/
+│   │       │   │   └── AppGridAdapter.kt              # Адаптер для сітки додатків
+│   │       │   └── models/
+│   │       │       └── AppInfo.kt                     # Модель даних додатку
+│   │       │
+│   │       ├── res/
+│   │       │   ├── layout/
+│   │       │   │   ├── activity_main.xml              # Макет головного екрану
+│   │       │   │   ├── activity_settings.xml          # Макет налаштувань
+│   │       │   │   ├── notification_panel.xml         # Макет шторки
+│   │       │   │   └── item_app_icon.xml              # Макет іконки додатку
+│   │       │   │
+│   │       │   ├── drawable/
+│   │       │   │   ├── ios_wallpaper_gradient.xml     # Градієнтний фон
+│   │       │   │   ├── app_icon_background.xml        # Фон іконки
+│   │       │   │   ├── dock_background.xml            # Фон доку
+│   │       │   │   ├── notification_panel_bg.xml      # Фон шторки
+│   │       │   │   ├── control_button_bg.xml          # Фон кнопок шторки
+│   │       │   │   ├── round_button_bg.xml            # Фон круглих кнопок
+│   │       │   │   ├── settings_item_bg.xml           # Фон елементів налаштувань
+│   │       │   │   ├── button_bg.xml                  # Фон звичайних кнопок
+│   │       │   │   ├── button_danger_bg.xml           # Фон небезпечних кнопок
+│   │       │   │   ├── ic_settings.xml                # Іконка налаштувань
+│   │       │   │   ├── ic_close.xml                   # Іконка закриття
+│   │       │   │   ├── ic_back.xml                    # Іконка назад
+│   │       │   │   ├── ic_wifi.xml                    # Іконка Wi-Fi
+│   │       │   │   ├── ic_bluetooth.xml               # Іконка Bluetooth
+│   │       │   │   ├── ic_airplane.xml                # Іконка режиму літака
+│   │       │   │   ├── ic_mobile_data.xml             # Іконка мобільних даних
+│   │       │   │   └── ic_flashlight.xml              # Іконка ліхтарика
+│   │       │   │
+│   │       │   ├── values/
+│   │       │   │   ├── colors.xml                     # Кольорова палітра
+│   │       │   │   ├── strings.xml                    # Текстові ресурси
+│   │       │   │   └── themes.xml                     # Теми додатку
+│   │       │   │
+│   │       │   └── mipmap-anydpi-v26/
+│   │       │       └── ic_launcher.xml                # Адаптивна іконка додатку
+│   │       │
+│   │       └── AndroidManifest.xml                    # Маніфест додатку
+│   │
+│   ├── build.gradle                                   # Конфігурація модулю
+│   └── proguard-rules.pro                             # Правила ProGuard
+│
+├── gradle/
+│   └── wrapper/
+│       ├── gradle-wrapper.properties                  # Версія Gradle
+│       └── gradle-wrapper.jar                         # Gradle wrapper JAR
+│
+├── build.gradle                                       # Конфігурація проекту
+├── settings.gradle                                    # Налаштування проекту
+├── gradle.properties                                  # Властивості Gradle
+├── gradlew                                            # Gradle wrapper (Linux/Mac)
+├── gradlew.bat                                        # Gradle wrapper (Windows)
+│
+├── README.md                                          # Основна документація
+├── BUILD_INSTRUCTIONS.md                              # Інструкції зі збірки
+├── FEATURES.md                                        # Опис функцій
+├── PROJECT_STRUCTURE.txt                              # Структура проекту
+└── .gitignore                                         # Git ignore правила
+
+ОПИС КОМПОНЕНТІВ:
+
+═══════════════════════════════════════════════════════════════════════
+
+KOTLIN ФАЙЛИ:
+─────────────
+
+MainActivity.kt (374 рядки)
+  • Головна точка входу
+  • Відображення сітки додатків
+  • Оновлення часу та дати
+  • Обробка кліків по додатках
+  • Запуск шторки повідомлень
+
+SettingsActivity.kt (186 рядків)
+  • Управління налаштуваннями
+  • SharedPreferences
+  • Темна тема
+  • Розмір іконок
+  • Системні дозволи
+
+NotificationPanelService.kt (150 рядків)
+  • Service для шторки
+  • WindowManager overlay
+  • Швидкі кнопки
+  • Регулятор яскравості
+  • Обробка кліків
+
+AppGridAdapter.kt (45 рядків)
+  • RecyclerView Adapter
+  • ViewHolder pattern
+  • Біндинг іконок
+  • Callback для кліків
+
+AppInfo.kt (7 рядків)
+  • Data class
+  • Модель додатку
+  • Label, package, icon
+
+═══════════════════════════════════════════════════════════════════════
+
+XML LAYOUTS:
+────────────
+
+activity_main.xml
+  • ConstraintLayout
+  • Час та дата у центрі
+  • RecyclerView для додатків
+  • Док внизу
+  • Область для свайпу
+
+activity_settings.xml
+  • ScrollView з налаштуваннями
+  • MaterialToolbar
+  • Switch компоненти
+  • SeekBar для розміру
+  • Кнопки дій
+
+notification_panel.xml
+  • LinearLayout шторки
+  • Сітка 4x2 кнопок
+  • SeekBar яскравості
+  • Кнопка закриття
+  • Прозорий фон
+
+item_app_icon.xml
+  • LinearLayout для іконки
+  • ImageView з округленням
+  • TextView для назви
+  • Вирівнювання по центру
+
+═══════════════════════════════════════════════════════════════════════
+
+XML DRAWABLES:
+──────────────
+
+Фони:
+  • ios_wallpaper_gradient - Градієнт екрану
+  • app_icon_background - Округлені іконки
+  • dock_background - Прозорий док
+  • notification_panel_bg - Шторка
+  • control_button_bg - Кнопки шторки
+  • settings_item_bg - Елементи налаштувань
+  • button_bg - Звичайні кнопки
+  • button_danger_bg - Червоні кнопки
+  • round_button_bg - Округлі кнопки
+
+Іконки (Vector):
+  • ic_settings - Шестерня налаштувань
+  • ic_close - Хрестик закриття
+  • ic_back - Стрілка назад
+  • ic_wifi - Wi-Fi символ
+  • ic_bluetooth - Bluetooth символ
+  • ic_airplane - Літак
+  • ic_mobile_data - Антена даних
+  • ic_flashlight - Ліхтарик
+
+═══════════════════════════════════════════════════════════════════════
+
+GRADLE ФАЙЛИ:
+─────────────
+
+build.gradle (кореневий)
+  • Kotlin version: 1.9.20
+  • Gradle plugin: 8.2.0
+  • Repositories: Google, Maven Central
+
+app/build.gradle
+  • Min SDK: 24
+  • Target SDK: 34
+  • View Binding enabled
+  • Dependencies: AndroidX, Material, Kotlin
+
+gradle.properties
+  • JVM args
+  • AndroidX enabled
+  • Kotlin code style
+
+settings.gradle
+  • Plugin management
+  • Module inclusion
+
+═══════════════════════════════════════════════════════════════════════
+
+СТАТИСТИКА:
+───────────
+
+Загальна кількість файлів: 38
+Kotlin файлів: 5
+XML layouts: 4
+XML drawables: 17
+XML resources: 4
+Gradle файлів: 4
+Документації: 4
+
+Загальна кількість рядків коду: ~1800+
+Kotlin: ~750 рядків
+XML: ~1000 рядків
+Gradle: ~50 рядків
+
+═══════════════════════════════════════════════════════════════════════
