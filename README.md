@@ -4,11 +4,9 @@
 
 ## Готовий APK
 
-Завантажте готовий APK зі [сторінки успішної збірки](https://github.com/romabasuk09-hash/Wer/actions/runs/48757743859):
+Завантажте **справжній APK-файл** без розпакування:
 
-1. Прокрутіть до розділу **Artifacts**.
-2. Завантажте **aura-launcher-debug-apk**.
-3. Розпакуйте архів і встановіть `app-debug.apk`.
+[**Завантажити app-debug.apk**](https://raw.githubusercontent.com/romabasuk09-hash/Wer/main/app-debug.apk)
 
 ## Особливості
 
